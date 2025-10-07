@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Profesores{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="card-head">
+    <h3>👨‍🏫 Profesores</h3>
+    <a class="btn btn-success" href="{{ url_for('agregar_profesor') }}">➕ Agregar Profesor</a>
+  </div>
+
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>#</th><th>Documento</th><th>Nombre</th><th>Especialidad</th><th>Sede</th><th>Contacto</th><th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in profesores %}
+        <tr>
+          <td>{{ p.IdProfesor }}</td>
+          <td>{{ p.documento }}</td>
+          <td>{{ p.nombre }} {{ p.apellido }}</td>
+          <td>{{ p.especialidad }}</td>
+          <td>{{ p.nombresede }}</td>
+          <td>{{ p.correo }}<br>{{ p.telefono }}</td>
+          <td>
+            <a class="btn btn-warning" href="{{ url_for('agregar_profesor', id=p.IdProfesor) }}">✏️ Editar</a>
+            <a class="btn btn-danger" href="{{ url_for('eliminar_profesor', id=p.IdProfesor) }}"
+               onclick="return confirm('¿Eliminar al profesor {{ p.nombre }}? 🚨')">🗑️ Eliminar</a>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7" class="muted">No hay profesores registrados.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

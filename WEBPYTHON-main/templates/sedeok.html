@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}✅ Registro Exitoso{% endblock %}
+{% block content %}
+<div class="card shadow-lg p-4 mt-4 text-center futuristic-card">
+    <h2 class="text-success text-gradient">✅ Registro exitoso</h2>
+    <p>La sede con código <b>{{ codsede }}</b> fue registrada correctamente 🎉</p>
+    <a href="{{ url_for('listado_sedes') }}" class="btn futuristic-btn futuristic-btn-add mt-3">📋 Ver Listado</a>
+</div>
+{% endblock %}

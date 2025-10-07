@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}Agregar/Editar Profesor{% endblock %}
+{% block content %}
+<div class="card narrow">
+  <h3>{{ '✏️ Editar Profesor' if profesor else '➕ Agregar Profesor' }}</h3>
+  <form method="POST">
+    <label>Documento</label>
+    <input name="documento" value="{{ profesor.documento|default('') }}" required>
+
+    <label>Nombres</label>
+    <input name="nombre" value="{{ profesor.nombre|default('') }}" required>
+
+    <label>Apellidos</label>
+    <input name="apellido" value="{{ profesor.apellido|default('') }}" required>
+
+    <label>Especialidad</label>
+    <input name="especialidad" value="{{ profesor.especialidad|default('') }}">
+
+    <label>Correo</label>
+    <input type="email" name="correo" value="{{ profesor.correo|default('') }}">
+
+    <label>Teléfono</label>
+    <input name="telefono" value="{{ profesor.telefono|default('') }}">
+
+    <label>Sede</label>
+    <select name="IdSede" required>
+      <option value="">-- Selecciona --</option>
+      {% for s in sedes %}
+      <option value="{{ s.IdSede }}" {% if profesor and profesor.IdSede==s.IdSede %}selected{% endif %}>
+        {{ s.nombresede }}
+      </option>
+      {% endfor %}
+    </select>
+
+    <div class="actions">
+      <button class="btn btn-success" type="submit">💾 Guardar</button>
+      <a class="btn btn-secondary" href="{{ url_for('profesores') }}">↩️ Volver</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

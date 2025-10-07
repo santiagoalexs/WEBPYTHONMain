@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Matrículas{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="card-head">
+    <h3>🧾 Matrículas</h3>
+    <a class="btn btn-success" href="{{ url_for('agregar_matricula') }}">➕ Agregar Matrícula</a>
+  </div>
+
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>#</th><th>Estudiante</th><th>Curso</th><th>Fecha</th><th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for m in matriculas %}
+        <tr>
+          <td>{{ m.IdMatricula }}</td>
+          <td>{{ m.estudiante }}</td>
+          <td>{{ m.nombrecurso }}</td>
+          <td>{{ m.fecha }}</td>
+          <td>
+            <a class="btn btn-warning" href="{{ url_for('agregar_matricula', id=m.IdMatricula) }}">✏️ Editar</a>
+            <a class="btn btn-danger" href="{{ url_for('eliminar_matricula', id=m.IdMatricula) }}"
+               onclick="return confirm('¿Eliminar la matrícula #{{ m.IdMatricula }}? 🚨')">🗑️ Eliminar</a>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5" class="muted">No hay matrículas registradas.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

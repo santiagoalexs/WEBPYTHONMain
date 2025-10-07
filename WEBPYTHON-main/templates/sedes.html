@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Agregar/Editar Sede{% endblock %}
+{% block content %}
+<div class="card narrow">
+  <h3>{{ '✏️ Editar Sede' if sede else '➕ Agregar Sede' }}</h3>
+  <form method="POST">
+    <label>Nombre de la sede</label>
+    <input name="nombresede" placeholder="Ej: Sede Central"
+           value="{{ sede.nombresede|default('') }}" required>
+
+    <label>Dirección</label>
+    <input name="direccion" placeholder="Ej: Calle 10 #15-20"
+           value="{{ sede.direccion|default('') }}" required>
+
+    <label>Ciudad</label>
+    <select name="IdCiudad" required>
+      <option value="">-- Selecciona --</option>
+      {% for c in ciudades %}
+      <option value="{{ c.IdCiudad }}" {% if sede and sede.IdCiudad==c.IdCiudad %}selected{% endif %}>
+        {{ c.nombreciudad }} ({{ c.codigopostal }})
+      </option>
+      {% endfor %}
+    </select>
+
+    <div class="actions">
+      <button class="btn btn-success" type="submit">💾 Guardar</button>
+      <a class="btn btn-secondary" href="{{ url_for('listado_sedes') }}">↩️ Volver</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

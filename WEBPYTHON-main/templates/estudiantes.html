@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Estudiantes{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="card-head">
+    <h3>🎓 Estudiantes</h3>
+    <a class="btn btn-success" href="{{ url_for('agregar_estudiante') }}">➕ Agregar Estudiante</a>
+  </div>
+
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>#</th><th>Documento</th><th>Nombre</th><th>Programa</th><th>Semestre</th><th>Sede</th><th>Contacto</th><th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for e in estudiantes %}
+        <tr>
+          <td>{{ e.IdEstudiante }}</td>
+          <td>{{ e.documento }}</td>
+          <td>{{ e.nombre }} {{ e.apellido }}</td>
+          <td>{{ e.programa }}</td>
+          <td>{{ e.semestre }}</td>
+          <td>{{ e.nombresede }}</td>
+          <td>{{ e.correo }}<br>{{ e.telefono }}</td>
+          <td>
+            <a class="btn btn-warning" href="{{ url_for('agregar_estudiante', id=e.IdEstudiante) }}">✏️ Editar</a>
+            <a class="btn btn-danger" href="{{ url_for('eliminar_estudiante', id=e.IdEstudiante) }}"
+               onclick="return confirm('¿Eliminar a {{ e.nombre }}? 🚨')">🗑️ Eliminar</a>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="8" class="muted">No hay estudiantes registrados.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

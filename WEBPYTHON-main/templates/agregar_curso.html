@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Agregar/Editar Curso{% endblock %}
+{% block content %}
+<div class="card narrow">
+  <h3>{{ '✏️ Editar Curso' if curso else '➕ Agregar Curso' }}</h3>
+  <form method="POST">
+    <label>Nombre del curso</label>
+    <input name="nombrecurso" value="{{ curso.nombrecurso|default('') }}" required>
+
+    <label>Créditos</label>
+    <input type="number" min="1" max="10" name="creditos" value="{{ curso.creditos|default('') }}" required>
+
+    <label>Profesor</label>
+    <select name="IdProfesor">
+      <option value="">-- Selecciona --</option>
+      {% for p in profesores %}
+      <option value="{{ p.IdProfesor }}" {% if curso and curso.IdProfesor==p.IdProfesor %}selected{% endif %}>
+        {{ p.nombre }} {{ p.apellido }}
+      </option>
+      {% endfor %}
+    </select>
+
+    <div class="actions">
+      <button class="btn btn-success" type="submit">💾 Guardar</button>
+      <a class="btn btn-secondary" href="{{ url_for('cursos') }}">↩️ Volver</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

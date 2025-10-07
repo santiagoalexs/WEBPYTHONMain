@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}Agregar/Editar Estudiante{% endblock %}
+{% block content %}
+<div class="card narrow">
+  <h3>{{ '✏️ Editar Estudiante' if estudiante else '➕ Agregar Estudiante' }}</h3>
+  <form method="POST">
+    <label>Documento</label>
+    <input name="documento" value="{{ estudiante.documento|default('') }}" required>
+
+    <label>Nombres</label>
+    <input name="nombre" value="{{ estudiante.nombre|default('') }}" required>
+
+    <label>Apellidos</label>
+    <input name="apellido" value="{{ estudiante.apellido|default('') }}" required>
+
+    <label>Correo</label>
+    <input type="email" name="correo" value="{{ estudiante.correo|default('') }}">
+
+    <label>Teléfono</label>
+    <input name="telefono" value="{{ estudiante.telefono|default('') }}">
+
+    <label>Programa</label>
+    <input name="programa" value="{{ estudiante.programa|default('') }}">
+
+    <label>Semestre</label>
+    <input type="number" min="1" max="12" name="semestre" value="{{ estudiante.semestre|default('') }}">
+
+    <label>Género</label>
+    <select name="genero">
+      <option value="">-- Selecciona --</option>
+      {% for g in ['Masculino','Femenino','Otro'] %}
+      <option value="{{ g }}" {% if estudiante and estudiante.genero==g %}selected{% endif %}>{{ g }}</option>
+      {% endfor %}
+    </select>
+
+    <label>Sede</label>
+    <select name="IdSede" required>
+      <option value="">-- Selecciona --</option>
+      {% for s in sedes %}
+      <option value="{{ s.IdSede }}" {% if estudiante and estudiante.IdSede==s.IdSede %}selected{% endif %}>
+        {{ s.nombresede }}
+      </option>
+      {% endfor %}
+    </select>
+
+    <div class="actions">
+      <button class="btn btn-success" type="submit">💾 Guardar</button>
+      <a class="btn btn-secondary" href="{{ url_for('estudiantes') }}">↩️ Volver</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

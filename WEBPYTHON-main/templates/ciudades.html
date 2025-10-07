@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Ciudades{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="card-head">
+    <h3>🏙️ Ciudades</h3>
+    <a class="btn btn-success" href="{{ url_for('agregar_ciudad') }}">➕ Agregar Ciudad</a>
+  </div>
+
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>ID</th><th>Ciudad</th><th>Código Postal</th><th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for c in ciudades %}
+        <tr>
+          <td>{{ c.IdCiudad }}</td>
+          <td>{{ c.nombreciudad }}</td>
+          <td>{{ c.codigopostal }}</td>
+          <td>
+            <a href="{{ url_for('editar_ciudad', id=c.IdCiudad) }}" class="btn btn-warning">✏️ Editar</a>
+            <a href="{{ url_for('eliminar_ciudad', id=c.IdCiudad) }}" class="btn btn-danger"
+               onclick="return confirm('¿Eliminar la ciudad {{ c.nombreciudad }}? 🚨')">🗑️ Eliminar</a>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4" class="muted">No hay ciudades registradas.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

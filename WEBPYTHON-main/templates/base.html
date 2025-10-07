@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Universitaria de Colombia — {% block title %}{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- LOGO CENTRADO -->
+  <header class="site-header">
+    <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Universitaria de Colombia" class="logo">
+    <h1 class="brand">Universitaria de Colombia</h1>
+  </header>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <a href="{{ url_for('index') }}">🏠 Inicio</a>
+    <a href="{{ url_for('mision') }}">🎯 Misión</a>
+    <a href="{{ url_for('vision') }}">👁️ Visión</a>
+    <a href="{{ url_for('ciudades') }}">🏙️ Ciudades</a>
+    <a href="{{ url_for('listado_sedes') }}">🏫 Sedes</a>
+    <a href="{{ url_for('profesores') }}">👨‍🏫 Profesores</a>
+    <a href="{{ url_for('estudiantes') }}">🎓 Estudiantes</a>
+    <a href="{{ url_for('cursos') }}">📘 Cursos</a>
+    <a href="{{ url_for('matriculas') }}">🧾 Matrículas</a>
+
+  </nav>
+
+  <!-- FLASH -->
+  <div class="container">
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="flash">
+          {% for m in messages %}<div class="flash-item">✨ {{ m }}</div>{% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </div>
+
+  <footer class="footer">
+    © {{ 2025 }} Universitaria de Colombia • Desarrollado por Santiago Ariza
+  </footer>
+</body>
+</html>

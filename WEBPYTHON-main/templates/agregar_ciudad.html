@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Agregar/Editar Ciudad{% endblock %}
+{% block content %}
+<div class="card narrow">
+  <h3>{{ '✏️ Editar Ciudad' if ciudad else '➕ Agregar Ciudad' }}</h3>
+  <form method="POST">
+    <label>Nombre de la ciudad</label>
+    <input name="nombreciudad" placeholder="Ej: Bogotá D.C."
+           value="{{ ciudad.nombreciudad|default('') }}" required>
+
+    <label>Código postal</label>
+    <input name="codigopostal" placeholder="Ej: 110111"
+           value="{{ ciudad.codigopostal|default('') }}" required>
+
+    <div class="actions">
+      <button class="btn btn-success" type="submit">💾 Guardar</button>
+      <a class="btn btn-secondary" href="{{ url_for('ciudades') }}">↩️ Volver</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

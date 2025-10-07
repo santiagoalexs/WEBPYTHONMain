@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Inicio{% endblock %}
+{% block content %}
+<section class="hero">
+  <h2>Bienvenido a la plataforma académica</h2>
+  <p>Administra ciudades, sedes, profesores, estudiantes, cursos y matrículas.</p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="{{ url_for('ciudades') }}">🏙️ Gestionar Ciudades</a>
+    <a class="btn btn-primary" href="{{ url_for('listado_sedes') }}">🏫 Ver Sedes</a>
+    <a class="btn btn-primary" href="{{ url_for('profesores') }}">👨‍🏫 Profesores</a>
+  </div>
+</section>
+{% endblock %}
